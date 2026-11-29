@@ -32,4 +32,4 @@ jobs:
           node-version: "22"
 
       - name: abaplint against abap2UI5 main
-        run: npx -y @abaplint/cli@2.120.75 abaplint.jsonc
+        run: npx -y @abaplint/cli@2.120.125 abaplint.jsonc
