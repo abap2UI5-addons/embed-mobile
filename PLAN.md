@@ -85,6 +85,10 @@ window.abap2ui5Native = {
 }
 ```
 
+Phase 3 extended it additively to v1 (`version`, `getPushToken()`,
+`biometricConfirm(reason)`); [bridge/README.md](bridge/README.md) holds the
+current contract.
+
 All methods are promise-based so ABAP-side JS is identical on both platforms.
 The transport differs per platform (Android message channel of
 androidx.webkit with an `@JavascriptInterface` fallback, iOS
