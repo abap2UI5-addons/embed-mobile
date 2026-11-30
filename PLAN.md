@@ -178,7 +178,7 @@ Shipped in this PoC:
 * Bridge contract v1: `getPushToken()` and `biometricConfirm(reason)` added
   (additive, feature-detectable).
 * `z2ui5.cc.NativeBridgeScan` — a custom control in the abap2UI5 framework
-  (`app/webapp/cc/NativeBridgeScan.js`), so a scan result arrives as an
+  (`bundle/webapp/cc/NativeBridgeScan.js`), so a scan result arrives as an
   ordinary event argument instead of hand-written JS. There is no
   view-builder method: `z2ui5_cl_xml_view_cc` is frozen, apps write the
   control with `z2ui5_cl_ui5_view_builder` (`ns = z2ui5`,

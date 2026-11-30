@@ -13,9 +13,9 @@ Record the results in [TEST_PROTOCOL.md](TEST_PROTOCOL.md).
 
 **Backend**
 
-1. abap2UI5 from current `main` (it carries `z2ui5.cc.NativeBridgeScan`;
-   older installations render nothing where the control should be). Pull it
-   with abapGit as usual.
+1. abap2UI5 v1.147.0 or later, or current `main` (it carries
+   `z2ui5.cc.NativeBridgeScan`; older installations render nothing where
+   the control should be). Pull it with abapGit as usual.
 2. This repository as a second abapGit repository (online, or offline as
    ZIP): `.abapgit.xml` points at `abap/src/`, so only the sample
    `z2ui5_cl_mobile_poc` is installed. The push client in `abap/push/` is
