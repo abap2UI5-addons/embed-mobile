@@ -15,8 +15,8 @@ import kotlin.concurrent.thread
  *        /os/android/devices/{deviceId}
  *   body: {"pushToken": "<fcm token>"}
  *
- * msHost/msAppId come from the QR onboarding payload (see Onboarding) or
- * managed configuration. The call must run inside an authenticated Mobile
+ * msHost/msAppId come from the QR onboarding payload (see Onboarding);
+ * managed configuration has no keys for them. The call must run inside an authenticated Mobile
  * Services session; in the Phase-0/1 shell the WebView owns those cookies,
  * so this class logs and skips when no session strategy is configured yet.
  * Phase 1 (BTP SDK onboarding) replaces this with the SDK's own
