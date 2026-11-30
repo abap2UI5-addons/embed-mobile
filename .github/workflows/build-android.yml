@@ -10,6 +10,7 @@ on:
     paths:
       - "android/**"
       - "bridge/**"
+      - ".github/workflows/build-android.yml"
   workflow_dispatch:
 
 permissions:

@@ -12,6 +12,7 @@ on:
   pull_request:
     paths:
       - "bridge/**"
+      - ".github/workflows/check-bridge.yml"
   workflow_dispatch:
 
 permissions:
