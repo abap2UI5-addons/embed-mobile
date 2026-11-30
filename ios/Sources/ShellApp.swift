@@ -190,7 +190,7 @@ struct RootView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 Button("OK") {
-                    endpointURL = draftURL.trimmingCharacters(in: .whitespaces)
+                    endpointURL = draftURL.trimmingCharacters(in: .whitespacesAndNewlines)
                     currentURL = ""
                 }
                 Button("Cancel", role: .cancel) {}
