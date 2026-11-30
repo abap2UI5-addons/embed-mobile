@@ -141,9 +141,10 @@ https://host/sap/bc/z2ui5?sap-client=100
  "msHost":"example.hana.ondemand.com","msAppId":"com.example.app"}
 ```
 
-Scan it via the *Scan QR* menu entry. The endpoint must be stored (survives
-a restart), and with the JSON payload the Mobile Services coordinates must
-land in the preferences for the later push registration.
+Scan it via the *Scan QR* menu entry of the Android shell (the iOS shell
+has no QR onboarding yet; its endpoint is typed in). The endpoint must be
+stored (survives a restart), and with the JSON payload the Mobile Services
+coordinates must land in the preferences for the later push registration.
 
 Negative cases — the shell must reject these with the "not a valid
 onboarding payload" toast and keep running: a Wi-Fi QR code, a truncated
