@@ -13,9 +13,9 @@ Record the results in [TEST_PROTOCOL.md](TEST_PROTOCOL.md).
 
 **Backend**
 
-1. abap2UI5 from current `main` (it carries `z2ui5.cc.NativeBridgeScan`;
-   older installations render nothing where the control should be). Pull it
-   with abapGit as usual.
+1. abap2UI5 v1.147.0 or later, or current `main` (it carries
+   `z2ui5.cc.NativeBridgeScan`; older installations render nothing where
+   the control should be). Pull it with abapGit as usual.
 2. This repository as a second abapGit repository (online, or offline as
    ZIP): `.abapgit.xml` points at `abap/src/`, so only the sample
    `z2ui5_cl_mobile_poc` is installed. The push client in `abap/push/` is
@@ -141,9 +141,10 @@ https://host/sap/bc/z2ui5?sap-client=100
  "msHost":"example.hana.ondemand.com","msAppId":"com.example.app"}
 ```
 
-Scan it via the *Scan QR* menu entry. The endpoint must be stored (survives
-a restart), and with the JSON payload the Mobile Services coordinates must
-land in the preferences for the later push registration.
+Scan it via the *Scan QR* menu entry of the Android shell (the iOS shell
+has no QR onboarding yet; its endpoint is typed in). The endpoint must be
+stored (survives a restart), and with the JSON payload the Mobile Services
+coordinates must land in the preferences for the later push registration.
 
 Negative cases — the shell must reject these with the "not a valid
 onboarding payload" toast and keep running: a Wi-Fi QR code, a truncated

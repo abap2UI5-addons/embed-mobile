@@ -163,7 +163,7 @@ struct ShellWebView: UIViewRepresentable {
                 }
 
             default:
-                answer("null", "unknown method \(method)")
+                answer("null", "unsupported")
             }
         }
 

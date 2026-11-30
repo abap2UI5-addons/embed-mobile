@@ -22,7 +22,7 @@ CLASS z2ui5_cl_mobile_push DEFINITION PUBLIC FINAL CREATE PUBLIC.
         iv_host   TYPE string
         iv_app_id TYPE string.
 
-    "! @parameter iv_deep_link | full abap2UI5 URL incl. &app= — delivered as
+    "! @parameter iv_deep_link | full abap2UI5 URL incl. &app_start= — delivered as
     "!                           data key "url", the shells deep-link on tap
     METHODS push_to_user
       IMPORTING
@@ -50,8 +50,11 @@ CLASS z2ui5_cl_mobile_push IMPLEMENTATION.
 
   METHOD push_to_user.
 
+    " The user name is one path segment: percent-encoded, so an e-mail
+    " address or a name with a slash or space still addresses that user.
     DATA(lv_url) = |https://{ mv_host }/mobileservices/push/v1/backend| &&
-                   |/applications/{ mv_app_id }/notifications/users/{ iv_user }|.
+                   |/applications/{ mv_app_id }/notifications/users/| &&
+                   escape( val = iv_user format = cl_abap_format=>e_uri_full ).
 
     " Both values go into JSON string literals: a quote or backslash in the
     " alert text would otherwise break the payload or replace the deep link.
@@ -70,11 +73,11 @@ CLASS z2ui5_cl_mobile_push IMPLEMENTATION.
 
     DATA(lo_response) = lo_client->execute( if_web_http_client=>post ).
     DATA(lv_status) = lo_response->get_status( )-code.
+    lo_client->close( ).
+
     IF lv_status < 200 OR lv_status >= 300.
       RAISE EXCEPTION NEW cx_web_http_client_error( ).
     ENDIF.
-
-    lo_client->close( ).
 
   ENDMETHOD.
 

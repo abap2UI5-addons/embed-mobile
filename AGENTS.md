@@ -108,7 +108,7 @@ the phase status table and the risks.
   `/abap/src/`). `abap/push/` carries no `.clas.xml`, is not in the
   abaplint scope and is copied into an ABAP Cloud system by hand.
 - **The scan control belongs to the framework.** `z2ui5.cc.NativeBridgeScan`
-  lives in abap2UI5 (`app/webapp/cc/NativeBridgeScan.js`), not here. A
+  lives in abap2UI5 (`bundle/webapp/cc/NativeBridgeScan.js`), not here. A
   control for another bridge method (`getDeviceInfo`, `showToast`,
   `getPushToken`, `biometricConfirm`) is a pull request to abap2UI5. The
   Phase 0 `html:script` + `follow_up_action` workaround no longer runs,
@@ -116,12 +116,12 @@ the phase status table and the risks.
 - **Views use `z2ui5_cl_ui5_view_builder`.** `z2ui5_cl_xml_view_cc` is
   frozen, so a custom control is written with the builder (`ns = z2ui5`,
   `xmlns:z2ui5="z2ui5.cc"`), as `z2ui5_cl_mobile_poc` does.
-- **The sample needs abap2UI5 `main`.** `abaplint.jsonc` resolves abap2UI5
-  with `"branch": "main"`, declared rather than left to the default branch
-  (CONVENTIONS §9). That is what the sample needs today, because
-  `z2ui5.cc.NativeBridgeScan` is still under "unreleased" in abap2UI5's
-  `changelog.txt` and docs/TESTING.md tells testers to install abap2UI5
-  from `main`.
+- **The sample is linted against abap2UI5 `main`.** `abaplint.jsonc`
+  resolves abap2UI5 with `"branch": "main"`, declared rather than left to
+  the default branch (CONVENTIONS §9), so a framework change that breaks
+  the sample shows up before a release. On a system the sample needs
+  abap2UI5 v1.147.0 or later, the first release with
+  `z2ui5.cc.NativeBridgeScan` (docs/TESTING.md).
 - abaplint checks `abap/src/` at syntax `v750`, with
   `errorNamespace` `^(Z|Y|LCL_|TY_|LIF_)`.
 

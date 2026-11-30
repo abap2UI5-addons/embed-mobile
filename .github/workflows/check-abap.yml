@@ -14,6 +14,7 @@ on:
       - "abap/**"
       - "abaplint.jsonc"
       - ".abapgit.xml"
+      - ".github/workflows/check-abap.yml"
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:

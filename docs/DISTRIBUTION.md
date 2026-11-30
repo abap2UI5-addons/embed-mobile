@@ -22,7 +22,8 @@ it that way.
   app-config UI; values arrive via `RestrictionsManager`.
 * **iOS (MDM managed app configuration):** push a config dictionary; the
   shell reads it from `com.apple.configuration.managed`.
-* **Unmanaged devices:** QR onboarding — print/display a QR with either the
+* **Unmanaged devices:** QR onboarding (Android shell; on iOS the
+  endpoint is typed in) — print/display a QR with either the
   plain URL or the JSON payload (`{"url": ..., "msHost": ..., "msAppId": ...}`,
   see `android/.../Onboarding.kt`).
 

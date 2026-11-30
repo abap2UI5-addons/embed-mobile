@@ -51,9 +51,9 @@ the ABAP app against a real backend:** ☐
 
 | Check | Android | iOS | Notes |
 |---|---|---|---|
-| Plain URL QR → endpoint stored, survives restart | | | |
-| JSON QR → endpoint + MS coordinates stored | | | |
-| Wi-Fi QR / truncated JSON / JSON without `url` → rejected, shell keeps running | | | |
+| Plain URL QR → endpoint stored, survives restart | | n/a | Android only |
+| JSON QR → endpoint + MS coordinates stored | | n/a | Android only |
+| Wi-Fi QR / truncated JSON / JSON without `url` → rejected, shell keeps running | | n/a | Android only |
 
 ## 4. Managed configuration
 

@@ -33,7 +33,7 @@ in execution order, with dependencies and acceptance criteria.
 | Parity fixes | Android re-gates the app lock after a long background stay before it reloads (iOS already did; a failed gate closes the shell, as at start) and keeps its activity across dark-mode switches, split-screen and fold changes (`configChanges` adds `uiMode`, `screenLayout`, `smallestScreenSize`; the WebView gets the change through the view hierarchy, nothing to override). A late bridge answer through `__a2u5BridgeResolve` (iOS, Android's fallback) is delivered only while the main frame still has the origin of the call, else dropped and logged. iOS answers a scan while its scanner is open with `busy`, as Android does. Not yet tested on a device. |
 | E5 | `screenshot_protection` manageable by EMM: Android `FLAG_SECURE`, iOS content cover while not in the foreground (documented limitation — iOS cannot block screenshots). |
 | A2/A3 (prep) | [`TESTING.md`](TESTING.md) — device runbook for bridge smoke test, session expiry, QR onboarding, managed config (TestDPC / `simctl` recipes, no EMM needed), TLS policy, WebView floor. Executing it still needs hardware. |
-| Test layer | Bridge shim contract tests (both transports, out-of-order and duplicate settling, teardown mid-call, double injection) on Node with the shells mocked, plus JVM unit tests for QR payload and version parsing. Both gated in CI. |
+| Test layer | Bridge shim contract tests (both transports, out-of-order and duplicate settling, teardown mid-call, double injection) on Node with the shells mocked, plus JVM unit tests for QR payload and version parsing, the bridge origin check and the message-channel wire format. Both gated in CI. |
 
 The remaining work falls into five blocks. Block A needs no external
 accounts, only a device and a reachable backend; B–E have external
@@ -174,8 +174,8 @@ platforms via deep link.
 The maintainer asked to go ahead with the framework integration on
 2026-10-02, ahead of the A2/A3 device results.
 
-* D1. **done in abap2UI5/abap2UI5** ([abap2UI5/abap2UI5#2830](https://github.com/abap2UI5/abap2UI5/pull/2830), not merged yet): `z2ui5.cc.NativeBridgeScan`
-  in `app/webapp/cc/` — the frontend lives in the abap2UI5 repo, and
+* D1. **done in abap2UI5/abap2UI5** ([abap2UI5/abap2UI5#2830](https://github.com/abap2UI5/abap2UI5/pull/2830), released in v1.147.0): `z2ui5.cc.NativeBridgeScan`
+  in `bundle/webapp/cc/` — the frontend lives in the abap2UI5 repo, and
   abap2UI5/frontend is generated from it, never edited. Node specs cover
   the scan, cancel/failure, the invisible placeholder outside the shell and
   the second render on the shim's `abap2ui5native:ready` event.
