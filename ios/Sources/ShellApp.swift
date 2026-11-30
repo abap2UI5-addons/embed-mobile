@@ -52,6 +52,16 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UserDefaults.standard.set(token, forKey: "push_token")
     }
 
+    // A notification that arrives while the shell is in the foreground is
+    // shown too, as Android's PushService does; without this delegate
+    // method iOS drops it silently.
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler:
+                                    @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .list, .sound])
+    }
+
     // Notification tap: convention data key "url" carries the abap2UI5 deep
     // link (same as Android, see PushService).
     func userNotificationCenter(_ center: UNUserNotificationCenter,
