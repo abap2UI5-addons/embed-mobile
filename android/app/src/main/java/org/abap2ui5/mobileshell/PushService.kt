@@ -34,7 +34,7 @@ class PushService : FirebaseMessagingService() {
         // Convention: data key "url" carries the full abap2UI5 deep link,
         // e.g. https://host/sap/bc/z2ui5?sap-client=100&app_start=zcl_my_app.
         // MainActivity opens it only on the configured endpoint's origin.
-        val deepLink = message.data["url"]
+        val deepLink = message.data[DATA_KEY_URL]
 
         val intent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -64,6 +64,10 @@ class PushService : FirebaseMessagingService() {
 
     companion object {
         const val EXTRA_DEEPLINK_URL = "deeplink_url"
+
+        /** The data key of the deep link; also the extra of a Firebase-posted notification's tap. */
+        const val DATA_KEY_URL = "url"
+
         private const val CHANNEL_ID = "abap2ui5"
         private const val PREFS = "shell_prefs"
         private const val KEY_TOKEN = "push_token"

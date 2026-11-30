@@ -201,9 +201,15 @@ class MainActivity : AppCompatActivity() {
      * app on the device can start it with this extra — a `javascript:` URL
      * would run in the signed-in app page, any other site would open inside
      * the trusted shell.
+     *
+     * PushService sets [PushService.EXTRA_DEEPLINK_URL] for a notification
+     * it posts itself (app in the foreground). One that arrives while the
+     * app is in the background is posted by Firebase, whose tap hands the
+     * data keys over as extras as they are, the link under "url".
      */
     private fun deepLinkOf(intent: Intent?): String? =
-        intent?.getStringExtra(PushService.EXTRA_DEEPLINK_URL)
+        (intent?.getStringExtra(PushService.EXTRA_DEEPLINK_URL)
+            ?: intent?.getStringExtra(PushService.DATA_KEY_URL))
             ?.takeIf { BridgeOrigin.isAllowed(it, endpointUrl()) }
 
     override fun onPause() {
