@@ -20,9 +20,12 @@ CLASS z2ui5_cl_mobile_poc IMPLEMENTATION.
   METHOD z2ui5_if_app~main.
 
     " Demo for the native shell bridge (see /PLAN.md). The scan button is
-    " the framework's custom control z2ui5.cc.NativeBridgeScan: it calls the
-    " shell's window.abap2ui5Native.scanBarcode( ) and hands the result back
-    " as an ordinary event argument. In a plain browser it renders nothing -
+    " the community control z2ui5_cci.cc.NativeBridgeScan of
+    " abap2UI5-addons/custom-controls, which has to be installed (until
+    " 2026-12 z2ui5.cc.NativeBridgeScan of the abap2UI5 frontend; same
+    " attributes and events): it calls the shell's
+    " window.abap2ui5Native.scanBarcode( ) and hands the result back as an
+    " ordinary event argument. In a plain browser it renders nothing -
     " showInBrowser = true keeps it visible here, so a press reports
     " "native shell not available" through OnError instead.
 
@@ -39,16 +42,16 @@ CLASS z2ui5_cl_mobile_poc IMPLEMENTATION.
 
     DATA(view) = z2ui5_cl_ui5_view_builder=>factory(
         )->ele( n = `View` ns = `mvc`
-            )->a( n = `xmlns`       v = `sap.m`
-            )->a( n = `xmlns:mvc`   v = `sap.ui.core.mvc`
-            )->a( n = `xmlns:z2ui5` v = `z2ui5.cc`
-            )->a( n = `displayBlock` v = `true`
-            )->a( n = `height`       v = `100%`
+            )->a( n = `xmlns`           v = `sap.m`
+            )->a( n = `xmlns:mvc`       v = `sap.ui.core.mvc`
+            )->a( n = `xmlns:z2ui5_cci` v = `z2ui5_cci.cc`
+            )->a( n = `displayBlock`    v = `true`
+            )->a( n = `height`          v = `100%`
 
             )->ele( `Page`
                 )->a( n = `title` v = `abap2UI5 - Native Shell PoC`
 
-                )->tag( n = `NativeBridgeScan` ns = `z2ui5`
+                )->tag( n = `NativeBridgeScan` ns = `z2ui5_cci`
                     )->a( n = `text`          v = `Scan Barcode`
                     )->a( n = `value`         v = client->_bind( scanned )
                     )->a( n = `showInBrowser` v = `true`

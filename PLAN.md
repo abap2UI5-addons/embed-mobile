@@ -105,7 +105,7 @@ without SAP/Google/Apple accounts (remaining steps documented) · ⬜ open.
 | 0 | Plain shells + bridge v0 | ✅ |
 | 1 | Onboarding, app lock, session handling | 🔶 QR onboarding, biometric app lock, background-expiry reload shipped; BTP SDK onboarding flow itself needs SAP repos |
 | 2 | Push | 🔶 FCM/APNs wiring, deep links, MS device registration and ABAP push class shipped; needs Firebase/APNs/MS credentials to activate |
-| 3 | First-class bridge integration | 🔶 iOS VisionKit scanner + bridge v1 (`getPushToken`, `biometricConfirm`) shipped; `z2ui5.cc.NativeBridgeScan` in the abap2UI5 framework; controls for the other methods open |
+| 3 | First-class bridge integration | 🔶 iOS VisionKit scanner + bridge v1 (`getPushToken`, `biometricConfirm`) shipped; `z2ui5_cci.cc.NativeBridgeScan` in abap2UI5-addons/custom-controls (until 2026-12 in the abap2UI5 framework); controls for the other methods open |
 | 4 | Hardening & distribution | 🔶 managed config both platforms, CI builds, `docs/DISTRIBUTION.md` checklist; pinning/CSP verification are real-device tasks |
 
 The remaining work behind every 🔶 is broken down into an ordered,
@@ -121,7 +121,9 @@ No SDK dependency yet, so everything builds with stock tooling:
   and `showToast`; `scanBarcode` rejects with `unsupported` (VisionKit
   DataScanner lands in Phase 3).
 * Sample ABAP app (`abap/src/z2ui5_cl_mobile_poc.clas.abap`); since Phase 3 it
-  scans through the framework control `z2ui5.cc.NativeBridgeScan`.
+  scans through the control `z2ui5_cci.cc.NativeBridgeScan` of
+  abap2UI5-addons/custom-controls (until 2026-12 the framework control
+  `z2ui5.cc.NativeBridgeScan`).
 
 **Exit criterion:** scan a barcode from an abap2UI5 app running inside the
 Android shell against a real ABAP backend.
@@ -181,12 +183,16 @@ Shipped in this PoC:
   (`BarcodeScanner.swift`) — both platforms now implement the full contract.
 * Bridge contract v1: `getPushToken()` and `biometricConfirm(reason)` added
   (additive, feature-detectable).
-* `z2ui5.cc.NativeBridgeScan` — a custom control in the abap2UI5 framework
-  (`bundle/webapp/cc/NativeBridgeScan.js`), so a scan result arrives as an
-  ordinary event argument instead of hand-written JS. There is no
-  view-builder method: `z2ui5_cl_xml_view_cc` is frozen, apps write the
-  control with `z2ui5_cl_ui5_view_builder` (`ns = z2ui5`,
-  `xmlns:z2ui5="z2ui5.cc"`), as the sample does. The shim fires
+* `z2ui5_cci.cc.NativeBridgeScan` — a community control of
+  abap2UI5-addons/custom-controls (`app/webapp/cc/NativeBridgeScan.js`,
+  builder `z2ui5_cl_cci_native_scan`), so a scan result arrives as an
+  ordinary event argument instead of hand-written JS. It was added to the
+  abap2UI5 framework as `z2ui5.cc.NativeBridgeScan` and moved to
+  custom-controls on 2026-12-12 with the same attributes and events; a
+  system needs custom-controls installed. Apps write the control with
+  `z2ui5_cl_ui5_view_builder` (`ns = z2ui5_cci`,
+  `xmlns:z2ui5_cci="z2ui5_cci.cc"`), as the sample does, or with the
+  addon's builder. The shim fires
   `abap2ui5native:ready` once it is defined, so a control that rendered
   before Android injected the bridge renders again.
 
@@ -231,7 +237,9 @@ Mobile Services (needs Phase-1 SDK onboarding).
 * **iOS:** `brew install xcodegen && cd ios && xcodegen generate`, open the
   generated `Abap2UI5Shell.xcodeproj`, run on a device/simulator, enter the URL.
 * **ABAP:** pull this repository with abapGit (it installs `abap/src/`;
-  requires abap2UI5 with `z2ui5.cc.NativeBridgeScan`), start
+  requires abap2UI5 and, installed before it,
+  [custom-controls](https://github.com/abap2UI5-addons/custom-controls)
+  with `z2ui5_cci.cc.NativeBridgeScan`), start
   `z2ui5_cl_mobile_poc` inside the shell, press Scan.
 
 CI builds both shells on every change, so they compile; what has not been

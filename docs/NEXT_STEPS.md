@@ -14,9 +14,13 @@ in execution order, with dependencies and acceptance criteria.
 * Everything achievable without an SAP/Google/Apple account has been done —
   see *Recently completed*. What is left needs real devices, external
   accounts, or a maintainer decision.
-* `NativeBridgeScan` is in the framework as `z2ui5.cc.NativeBridgeScan`
-  (abap2UI5, D1); the view-builder snippet was dropped (D2) and the
-  `frontend-integration/` staging folder is gone.
+* `NativeBridgeScan` was added to the framework as
+  `z2ui5.cc.NativeBridgeScan` (abap2UI5, D1) and moved on 2026-12-12 to
+  abap2UI5-addons/custom-controls as `z2ui5_cci.cc.NativeBridgeScan` (same
+  attributes and events, builder `z2ui5_cl_cci_native_scan`); the sample
+  uses it there, so a system needs custom-controls installed. The
+  view-builder snippet was dropped (D2) and the `frontend-integration/`
+  staging folder is gone.
 * One open code TODO: `android/.../MobileServicesPush.kt` — the push
   registration call needs the Phase-1 Mobile Services session (returns 401
   unauthenticated until then).
@@ -79,7 +83,7 @@ per platform.
 
 * Run the Android shell on a device/emulator against a real abap2UI5
   endpoint; execute `z2ui5_cl_mobile_poc` (ZXing scan through
-  `z2ui5.cc.NativeBridgeScan`), the other methods from the WebView console.
+  `z2ui5_cci.cc.NativeBridgeScan`), the other methods from the WebView console.
 * Same on iOS (simulator for info/toast; **scan needs a real device** —
   VisionKit DataScanner does not run in the simulator).
 * Verify the reload-after-background/session-expiry behavior against a real
@@ -178,22 +182,30 @@ The maintainer asked to go ahead with the framework integration on
   in `bundle/webapp/cc/` — the frontend lives in the abap2UI5 repo, and
   abap2UI5/frontend is generated from it, never edited. Node specs cover
   the scan, cancel/failure, the invisible placeholder outside the shell and
-  the second render on the shim's `abap2ui5native:ready` event.
+  the second render on the shim's `abap2ui5native:ready` event. **Moved on
+  2026-12-12** to abap2UI5-addons/custom-controls as
+  `z2ui5_cci.cc.NativeBridgeScan` (`app/webapp/cc/`, builder
+  `z2ui5_cl_cci_native_scan`), with the same attributes, events and specs;
+  `z2ui5.cc.NativeBridgeScan` stays in abap2UI5 for a while for existing
+  apps.
 * D2. **dropped:** `z2ui5_cl_xml_view_cc` sits in the frozen `src/99`
   package and takes no new methods. Apps write the control with
-  `z2ui5_cl_ui5_view_builder` (`ns = z2ui5`, `xmlns:z2ui5="z2ui5.cc"`) —
-  see `abap/src/z2ui5_cl_mobile_poc.clas.abap`.
+  `z2ui5_cl_ui5_view_builder` (`ns = z2ui5_cci`,
+  `xmlns:z2ui5_cci="z2ui5_cci.cc"`) or with custom-controls'
+  `z2ui5_cl_cci_native_scan=>render( )` — see
+  `abap/src/z2ui5_cl_mobile_poc.clas.abap`.
 * D3. Sample app in the samples repo + docs page (extend the mobile
   documentation beyond `mobile_start.html` with the Stage-2 shell) — once
   D1 is released.
 * D4. Backlog, additive contract v1+ extensions only as concrete apps need
   them: controls for device info, toast, push token and
-  biometric-confirm-before-save; NFC, share sheet. Additions only via PR
+  biometric-confirm-before-save (in custom-controls, next to
+  NativeBridgeScan); NFC, share sheet. Additions only via PR
   review (PLAN.md risk 5). Until then those methods are reachable only from
   the WebView console — the Phase-0 `html:script` + `follow_up_action`
   workaround no longer runs under the framework's CSP.
 
-**Acceptance for D1:** a view naming `z2ui5:NativeBridgeScan` receives the
+**Acceptance for D1:** a view naming `z2ui5_cci:NativeBridgeScan` receives the
 scanned value as an ordinary event argument — no `html:script` workaround —
 and renders an invisible placeholder in a plain browser. Verified in Node
 specs; on a device it is part of A2.

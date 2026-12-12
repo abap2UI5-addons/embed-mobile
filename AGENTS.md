@@ -63,7 +63,8 @@ the phase status table and the risks.
   and `__a2u5AndroidChannel` stay private.
 - **`abap2ui5native:ready` fires once per document.** Android injects the
   shim in `onPageFinished`, which can be after the first view has rendered,
-  and `z2ui5.cc.NativeBridgeScan` listens for the event to render again.
+  and `z2ui5_cci.cc.NativeBridgeScan` (abap2UI5-addons/custom-controls)
+  listens for the event to render again.
 - **A change to the contract updates `bridge/README.md`** and adds a case to
   `bridge/test/native-bridge.test.js`.
 
@@ -107,21 +108,28 @@ the phase status table and the risks.
 - **abapGit installs `abap/src/` only** (`.abapgit.xml`: `STARTING_FOLDER`
   `/abap/src/`). `abap/push/` carries no `.clas.xml`, is not in the
   abaplint scope and is copied into an ABAP Cloud system by hand.
-- **The scan control belongs to the framework.** `z2ui5.cc.NativeBridgeScan`
-  lives in abap2UI5 (`bundle/webapp/cc/NativeBridgeScan.js`), not here. A
-  control for another bridge method (`getDeviceInfo`, `showToast`,
-  `getPushToken`, `biometricConfirm`) is a pull request to abap2UI5. The
-  Phase 0 `html:script` + `follow_up_action` workaround no longer runs,
-  because the framework's CSP has no `'unsafe-inline'`. Do not bring it back.
-- **Views use `z2ui5_cl_ui5_view_builder`.** `z2ui5_cl_xml_view_cc` is
-  frozen, so a custom control is written with the builder (`ns = z2ui5`,
-  `xmlns:z2ui5="z2ui5.cc"`), as `z2ui5_cl_mobile_poc` does.
+- **The scan control belongs to custom-controls.**
+  `z2ui5_cci.cc.NativeBridgeScan` lives in abap2UI5-addons/custom-controls
+  (`app/webapp/cc/NativeBridgeScan.js`, builder `z2ui5_cl_cci_native_scan`),
+  not here. It moved there from the abap2UI5 frontend
+  (`z2ui5.cc.NativeBridgeScan`) on 2026-12-12, with the same attributes and
+  events. A control for another bridge method (`getDeviceInfo`,
+  `showToast`, `getPushToken`, `biometricConfirm`) is a pull request to
+  custom-controls. The Phase 0 `html:script` + `follow_up_action`
+  workaround no longer runs, because the framework's CSP has no
+  `'unsafe-inline'`. Do not bring it back.
+- **Views use `z2ui5_cl_ui5_view_builder`.** The sample writes the control
+  with the builder (`ns = z2ui5_cci`, `xmlns:z2ui5_cci="z2ui5_cci.cc"`, the
+  prefix of custom-controls' `z2ui5_cl_cci=>c_ns`), so it has no ABAP
+  dependency on custom-controls - only one at run time: the system needs
+  custom-controls installed, or the sample's view does not load. Say so
+  wherever the installation is described.
 - **The sample is linted against abap2UI5 `main`.** `abaplint.jsonc`
   resolves abap2UI5 with `"branch": "main"`, declared rather than left to
   the default branch (CONVENTIONS §9), so a framework change that breaks
-  the sample shows up before a release. On a system the sample needs
-  abap2UI5 v1.147.0 or later, the first release with
-  `z2ui5.cc.NativeBridgeScan` (docs/TESTING.md).
+  the sample shows up before a release. On a system the sample needs an
+  abap2UI5 that serves the community controls and custom-controls with
+  `z2ui5_cl_cci_native_scan` (from 2026-12-12 on, docs/TESTING.md).
 - abaplint checks `abap/src/` at syntax `v750`, with
   `errorNamespace` `^(Z|Y|LCL_|TY_|LIF_)`.
 

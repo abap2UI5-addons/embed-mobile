@@ -80,8 +80,10 @@ window.dispatchEvent(new Event("abap2ui5native:ready"));
 
 once per document (a re-injection into the same document fires nothing).
 Android injects the shim in `onPageFinished`, which can be after the
-abap2UI5 frontend has rendered its first view — the framework control
-`z2ui5.cc.NativeBridgeScan` renders an invisible placeholder when it finds
+abap2UI5 frontend has rendered its first view — the control
+`z2ui5_cci.cc.NativeBridgeScan` (abap2UI5-addons/custom-controls; until
+2026-12 `z2ui5.cc.NativeBridgeScan` of the abap2UI5 frontend) renders an
+invisible placeholder when it finds
 no bridge and listens for this event to render again. Additive within v1;
 code that only reads the bridge on a user action does not need it.
 
