@@ -17,8 +17,22 @@ concept with no releases, not a product.
 | [`bridge/`](bridge/) | Bridge contract v1 + shared JS shim (source of truth) + contract tests |
 | [`android/`](android/) | Android shell — WebView, ZXing scan, QR onboarding, app lock, FCM push, managed config |
 | [`ios/`](ios/) | iOS shell — WKWebView, VisionKit scan, app lock, APNs push, managed config (XcodeGen) |
-| [`abap/`](abap/) | `src/`: sample app (abapGit-installable, scans through `z2ui5.cc.NativeBridgeScan`); `push/`: Mobile Services push client, installed by hand (ABAP Cloud only) |
+| [`abap/`](abap/) | `src/`: sample app (abapGit-installable, scans through `z2ui5_cci.cc.NativeBridgeScan` of [custom-controls](https://github.com/abap2UI5-addons/custom-controls), which has to be installed first); `push/`: Mobile Services push client, installed by hand (ABAP Cloud only) |
 | [`docs/`](docs/) | [Distribution & hardening](docs/DISTRIBUTION.md), [device test runbook](docs/TESTING.md), [detailed open-work plan](docs/NEXT_STEPS.md) |
+
+## Installing the sample app
+
+The sample app `z2ui5_cl_mobile_poc` scans through the control
+`z2ui5_cci.cc.NativeBridgeScan` of
+[custom-controls](https://github.com/abap2UI5-addons/custom-controls).
+Install abap2UI5, then custom-controls in a version with
+`z2ui5_cl_cci_native_scan` (from 2026-12-12 on), then this repository -
+without custom-controls the sample's view does not load. Until 2026-12 the
+control was `z2ui5.cc.NativeBridgeScan` of the abap2UI5 frontend; it moved
+to custom-controls with the same attributes and events, so an app of your
+own changes `xmlns:z2ui5="z2ui5.cc"` to `xmlns:z2ui5_cci="z2ui5_cci.cc"` and
+the prefix of the element, nothing else. The runbook is
+[docs/TESTING.md](docs/TESTING.md).
 
 ## Limitations
 

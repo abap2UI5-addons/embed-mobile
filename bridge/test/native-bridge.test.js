@@ -112,7 +112,7 @@ for (const transport of ["android", "android-channel", "ios"]) {
     }
   });
 
-  // z2ui5.cc.NativeBridgeScan renders an invisible placeholder when it
+  // z2ui5_cci.cc.NativeBridgeScan renders an invisible placeholder when it
   // finds no bridge and listens for this event to render again.
   test(`${transport}: announces the bridge once it is defined`, () => {
     const { events } = install(transport);
