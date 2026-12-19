@@ -132,6 +132,10 @@ the phase status table and the risks.
   `z2ui5_cl_cci_native_scan` (from 2026-12-12 on, docs/TESTING.md).
 - abaplint checks `abap/src/` at syntax `v750`, with
   `errorNamespace` `^(Z|Y|LCL_|TY_|LIF_)`.
+- The abap2UI5 linter (`abap2ui5lint.jsonc`) checks the sample app and the
+  view it builds, UI5 floor 1.71, with its render gate off: the view shows
+  `z2ui5_cci.cc.NativeBridgeScan` from custom-controls, which the gate's UI5
+  runtime does not have.
 
 ## Validation
 
@@ -144,7 +148,8 @@ diff bridge/native-bridge.js ios/Resources/native-bridge.js
 node --test bridge/test/native-bridge.test.js
 
 # ABAP sample (what the abap workflow runs, against abap2UI5 main)
-npx -y @abaplint/cli@2.120.125 abaplint.jsonc
+npx -y @abaplint/cli@2.120.149 abaplint.jsonc
+npx -y @abap2ui5/linter@0.13.2
 
 # Android (needs JDK 17, Gradle 8.9 and the Android SDK)
 cd android && gradle testDebugUnitTest && gradle assembleDebug
@@ -155,7 +160,7 @@ cd ios && xcodegen generate   # then build the Abap2UI5Shell scheme
 
 | Workflow (`name:`) | Runs on | Does |
 |---|---|---|
-| `check-abap.yml` (`check-abap`) | changes to `abap/**`, `abaplint.jsonc`, `.abapgit.xml`; weekly; by hand | abaplint against abap2UI5 `main` |
+| `check-abap.yml` (`check-abap`) | changes to `abap/**`, `abaplint.jsonc`, `abap2ui5lint.jsonc`, `.abapgit.xml`; weekly; by hand | abaplint against abap2UI5 `main`, the abap2UI5 linter |
 | `check-bridge.yml` (`check-bridge`) | changes to `bridge/**`; by hand | shim copies in sync, contract tests |
 | `build-android.yml` (`build-android`) | changes to `android/**`, `bridge/**`; by hand | shim copy in sync, unit tests, debug APK (artefact `abap2ui5-shell-debug-apk`) |
 | `build-ios.yml` (`build-ios`) | changes to `ios/**`, `bridge/**`; by hand | shim copy in sync, XcodeGen, unsigned simulator build (artefact `abap2ui5-shell-ios-simulator`) |
