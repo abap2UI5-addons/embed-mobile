@@ -119,7 +119,8 @@
     },
 
     // Promise<string> — resolves with the scanned barcode value,
-    // rejects with Error("cancelled") or Error("unsupported").
+    // rejects with Error("cancelled"), Error("unsupported"), or
+    // Error("busy") while a scan is already open.
     scanBarcode: function () {
       if (android)
         return call(function (id) {
