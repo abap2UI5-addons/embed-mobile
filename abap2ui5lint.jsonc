@@ -1,0 +1,35 @@
+{
+  // abap2UI5-linter - checks a whole app class without an SAP system: the ABAP
+  // and the view it produces, together. Here: the sample app under abap/src,
+  // what abapGit installs. check-abap.yml runs it with npx at a pinned version
+  // (this repository has no package.json), next to abaplint.
+  // https://github.com/abap2UI5/linter
+  "$schema": "https://raw.githubusercontent.com/abap2UI5/linter/v0.13.2/data/abap2ui5lint.schema.json",
+
+  "paths": ["abap/src"],
+
+  // The oldest release the sample promises to run on, the floor of the core.
+  "ui5": "1.71",
+  "distribution": "openui5",
+
+  // Off on purpose: the render gate validates a view against the UI5 runtime
+  // it loads, and the sample's view shows z2ui5_cci.cc.NativeBridgeScan - a
+  // custom control of abap2UI5-addons/custom-controls, served by its BSP, not
+  // part of UI5 - so the view could never load there. The property gate still
+  // runs every rule.
+  "render": false,
+
+  "failOn": "warning",
+
+  // The opt-in rules the other addons run (0.13.2): a list bound to a table
+  // seeded past the model's 100-entry size limit, a timer tick that sets state
+  // from a value that differs on every call, a raw view whose indentation does
+  // not follow its tree - and chain-house-layout, the builder-chain layout of
+  // abap2UI5 (`--fix` applies it)
+  "rules": {
+    "bound-aggregation-over-size-limit": "error",
+    "timer-tick-changes-state": "error",
+    "xml-indentation": { "severity": "warning" },
+    "chain-house-layout": { "severity": "warning" }
+  }
+}
