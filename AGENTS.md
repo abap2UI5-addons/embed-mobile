@@ -148,7 +148,7 @@ diff bridge/native-bridge.js ios/Resources/native-bridge.js
 node --test bridge/test/native-bridge.test.js
 
 # ABAP sample (what the abap workflow runs, against abap2UI5 main)
-npx -y @abaplint/cli@2.120.149 abaplint.jsonc
+npx -y @abaplint/cli@2.120.154 abaplint.jsonc
 npx -y @abap2ui5/linter@0.13.2
 
 # Android (needs JDK 17, Gradle 8.9 and the Android SDK)
